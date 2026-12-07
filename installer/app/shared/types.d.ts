@@ -80,6 +80,7 @@ export interface CreateStudentRequest {
     guardianName: string;
     guardianPhone?: string;
     classId: number;
+    familyId?: number;
 }
 export interface UpdateStudentRequest {
     rollNumber?: string;
@@ -186,6 +187,9 @@ export interface StudentFee {
     fineAmount: number;
     fineApplicable: boolean;
     appliedFine: number;
+    fineWaived: boolean;
+    fineWaivedAmount: number;
+    fineWaivedReason: string | null;
     totalPayable: number;
     totalRemaining: number;
     daysOverdue: number;
@@ -198,6 +202,39 @@ export interface CreateStudentFeeRequest {
     feeStructureId: number;
     feePeriod: string;
     notes?: string;
+}
+export interface StudentFeeAssignment {
+    id: number;
+    studentId: number;
+    studentName: string;
+    rollNumber: string;
+    classId: number;
+    className: string;
+    feeStructureId: number;
+    feeName: string;
+    structureAmount: number;
+    amount: number;
+    effectiveFrom: string;
+    effectiveTo: string | null;
+    isActive: boolean;
+    notes: string | null;
+    createdAt: string;
+    updatedAt: string;
+}
+export interface CreateStudentFeeAssignmentRequest {
+    studentId: number;
+    feeStructureId: number;
+    amount?: number;
+    effectiveFrom: string;
+    notes?: string | null;
+}
+export interface UpdateStudentFeeAssignmentRequest {
+    feeStructureId?: number;
+    amount?: number;
+    effectiveFrom?: string;
+    effectiveTo?: string | null;
+    isActive?: boolean;
+    notes?: string | null;
 }
 export interface FeePayment {
     id: number;

@@ -18,6 +18,7 @@ export async function settingsRoutes(server) {
           email,
           principal_name AS principalName,
           academic_year AS academicYear,
+          jazz_cash_number AS jazzCashNumber,
           setup_completed AS setupCompleted,
           created_at AS createdAt,
           updated_at AS updatedAt
@@ -46,6 +47,7 @@ export async function settingsRoutes(server) {
         const email = body.email?.trim() ?? '';
         const principalName = body.principalName?.trim() ?? '';
         const academicYear = body.academicYear?.trim() ?? '';
+        const jazzCashNumber = body.jazzCashNumber?.trim() ?? '';
         if (!schoolName) {
             return reply.code(400).send({
                 success: false,
@@ -88,6 +90,12 @@ export async function settingsRoutes(server) {
                 error: 'Principal name must be 150 characters or less',
             });
         }
+        if (jazzCashNumber.length > 30) {
+            return reply.code(400).send({
+                success: false,
+                error: 'JazzCash number must be 30 characters or less',
+            });
+        }
         if (academicYear && !isValidAcademicYear(academicYear)) {
             return reply.code(400).send({
                 success: false,
@@ -127,10 +135,11 @@ export async function settingsRoutes(server) {
           email = ?,
           principal_name = ?,
           academic_year = ?,
+          jazz_cash_number = ?,
           setup_completed = ?,
           updated_at = datetime('now')
         WHERE id = 1
-      `).run(schoolName, schoolAddress || null, phone || null, email || null, principalName || null, academicYear || null, setupCompleted);
+      `).run(schoolName, schoolAddress || null, phone || null, email || null, principalName || null, academicYear || null, jazzCashNumber || null, setupCompleted);
         const updated = db.prepare(`
         SELECT
           id,
@@ -140,6 +149,7 @@ export async function settingsRoutes(server) {
           email,
           principal_name AS principalName,
           academic_year AS academicYear,
+          jazz_cash_number AS jazzCashNumber,
           setup_completed AS setupCompleted,
           created_at AS createdAt,
           updated_at AS updatedAt

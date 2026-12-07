@@ -11,9 +11,10 @@ import { MyClassesPage } from './pages/MyClassesPage.js';
 import { AttendancePage } from './pages/AttendancePage.js';
 import { FeesPage } from './pages/FeesPage.js';
 import { SalariesPage } from './pages/SalariesPage.js';
+import FeeVouchersPage from './pages/FeeVouchersPage.js';
 import { AppShell as Layout } from './components/AppShell.js';
 import FeeSettingsPage from './pages/FeeSettingsPage.js';
-import { navigate, useRoute } from './router.js';
+import { useRoute } from './router.js';
 import { api } from './api/client.js';
 import { SettingsPage } from './pages/SettingsPage.js';
 
@@ -79,9 +80,10 @@ function AppShellRoutes({ isAdmin }: { isAdmin: boolean }) {
       return <AttendancePage />;
     case 'fee-settings':
       return <FeeSettingsPage />;
-
     case 'fees':
       return isAdmin ? <FeesPage /> : <Dashboard />;
+    case 'fee-vouchers':
+      return isAdmin ? <FeeVouchersPage /> : <Dashboard />;
     case 'salaries':
       return isAdmin ? <SalariesPage /> : <Dashboard />;
     case 'settings':
@@ -98,7 +100,7 @@ function AuthenticatedApp() {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
-        <p style={{ color: '#888', fontSize: '1rem' }}>Loadingâ€¦</p>
+        <p style={{ color: '#888', fontSize: '1rem' }}>Loading...</p>
       </div>
     );
   }
@@ -123,4 +125,3 @@ export default function App() {
     </AuthProvider>
   );
 }
-

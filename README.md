@@ -71,6 +71,18 @@ This project was built as a **complete V2 application**, rather than as a CRUD-o
 - Previous-month fee history
 - Fee status filtering
 - Family-level payment workflows
+- Professional Pakistan-style printed fee vouchers/challans
+- Unique voucher/challan numbers derived from existing fee records
+- Voucher school branding with school name, address and phone
+- Student, guardian/father, class and roll-number details
+- Rule-based due date and fine-start date on printed vouchers
+- Late-fine calculation and display
+- Configurable JazzCash number displayed on vouchers
+- Manual year/month selection for current, previous or future fee periods
+- Individual student voucher printing
+- Class-level student selection with checkbox-based batch printing
+- Multiple vouchers per A4 page with print page-break handling
+- Existing fee/payment data reused without duplicate student or fee entry
 
 ### Family Management
 
@@ -254,9 +266,9 @@ The database enables:
 
 # Database Migration System
 
-The application contains an ordered migration system with **13 migrations**.
+The application contains an ordered migration system with **14 migrations**.
 
-The migration history covers the evolution of the application from its core foundation through the financial and family-management architecture.
+The migration history covers the evolution of the application from its core foundation through the financial, family-management and school voucher configuration architecture.
 
 Major areas include:
 
@@ -273,6 +285,7 @@ Major areas include:
 11. Fine waivers
 12. Family payment batches
 13. Family structure
+14. JazzCash voucher configuration
 
 Migrations are tracked in a dedicated migration table and applied in order.
 
@@ -346,6 +359,39 @@ This allows family-level financial workflows while preserving the student as the
 
 Recurring monthly fees can be materialized from configured fee structures, while fines are calculated from configured rules rather than being manually entered as arbitrary values.
 
+## Fee Voucher / Challan Printing
+
+The system includes a dedicated fee voucher workflow designed for practical school-office printing.
+
+A voucher can include:
+
+- School name, address and phone
+- Student name
+- Guardian/father name
+- Class and roll number
+- Fee period
+- Fee structure and amount
+- Due date
+- Fine-start date
+- Applicable late fine
+- Total payable and balance
+- JazzCash number
+- Parent/guardian and school signature areas
+- Unique voucher/challan number
+
+The voucher period can be selected manually by **year and month**, allowing the school to prepare vouchers for future months before they become due.
+
+Printing supports both:
+
+- **Individual student vouchers**
+- **Class batch printing**, where the operator can select only the required students from the class
+
+Multiple vouchers are arranged for **A4 printing** with controlled page breaks so a batch can be sent as a single print job.
+
+Voucher data is generated from existing student and fee records. The workflow does not require re-entering students or duplicating financial records.
+
+Due dates and fines come from the configured fee rules. Existing fee records can be safely synchronized with the current rule metadata without changing their fee amount, payment history, status or waiver information.
+
 ---
 
 # Offline & LAN Design
@@ -390,6 +436,8 @@ The installer architecture bundles:
 - Application assets
 
 The installed application stores its operational database under Windows `ProgramData` rather than relying on the source repository.
+
+Application updates replace the installed application files while preserving the existing school database under `ProgramData`. Database migrations are responsible for applying schema changes without requiring the school to delete or re-enter existing records.
 
 The local server runs on port `3001` and can be accessed locally or by authorized devices on the school LAN.
 
@@ -519,6 +567,9 @@ The project has been verified through the development/build workflow, including:
 - Family relationships
 - Salary access controls
 - Installer architecture
+- Printed fee voucher/challan workflow
+- A4 batch voucher printing
+- Fee-rule synchronization for existing monthly fee records
 
 The repository is intentionally kept free of local school database files and development-only artifacts.
 

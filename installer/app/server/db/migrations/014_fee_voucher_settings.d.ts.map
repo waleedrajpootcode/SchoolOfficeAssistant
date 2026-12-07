@@ -1,0 +1,1 @@
+{"version":3,"file":"014_fee_voucher_settings.d.ts","sourceRoot":"","sources":["../../../src/db/migrations/014_fee_voucher_settings.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,YAAY,EAAE,MAAM,aAAa,CAAC;AAEhD,eAAO,MAAM,EAAE,6BAA6B,CAAC;AAE7C,wBAAgB,EAAE,CAAC,EAAE,EAAE,YAAY,GAAG,IAAI,CAUzC"}

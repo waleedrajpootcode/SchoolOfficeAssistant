@@ -203,10 +203,6 @@ function materializeMonthlyFees(
       feePeriod
     );
 
-    if (existing) {
-      continue;
-    }
-
     const rule = db.prepare(
       `SELECT
          last_date_day,
@@ -252,6 +248,24 @@ function materializeMonthlyFees(
       0,
       Number(rule?.fine_amount ?? 0)
     );
+
+    if (existing) {
+      db.prepare(
+        `UPDATE student_fees
+         SET due_date = ?,
+             fine_start_date = ?,
+             fine_amount = ?,
+             updated_at = datetime('now')
+         WHERE id = ?`
+      ).run(
+        dueDate,
+        fineStartDate,
+        fineAmount,
+        Number((existing as { id: number }).id)
+      );
+
+      continue;
+    }
 
     insert.run(
       assignment.student_id,

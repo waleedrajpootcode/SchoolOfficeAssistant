@@ -84,9 +84,6 @@ function materializeMonthlyFees(feePeriod) {
        FROM student_fees
        WHERE student_id = ?
          AND fee_period = ?`).get(assignment.student_id, feePeriod);
-        if (existing) {
-            continue;
-        }
         const rule = db.prepare(`SELECT
          last_date_day,
          fine_start_day,
@@ -105,6 +102,15 @@ function materializeMonthlyFees(feePeriod) {
             ? null
             : `${feePeriod}-${String(fineStartDay).padStart(2, "0")}`;
         const fineAmount = Math.max(0, Number(rule?.fine_amount ?? 0));
+        if (existing) {
+            db.prepare(`UPDATE student_fees
+         SET due_date = ?,
+             fine_start_date = ?,
+             fine_amount = ?,
+             updated_at = datetime('now')
+         WHERE id = ?`).run(dueDate, fineStartDate, fineAmount, Number(existing.id));
+            continue;
+        }
         insert.run(assignment.student_id, assignment.fee_structure_id, feePeriod, Math.max(0, Number(assignment.amount)), `Recurring fee plan #${assignment.id}`, dueDate, fineStartDate, fineAmount);
     }
 }

@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   FeeStructure,
   CreateFeeStructureRequest,
   StudentFee,
@@ -11,7 +11,7 @@
 import { api } from './client.js';
 
 export const feesApi = {
-  // â”€â”€ Fee summary â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Fee summary ───────────────────────────────────────────────────────────
   getSummary: (period?: string) => {
     const query = period
       ? `?period=${encodeURIComponent(period)}`
@@ -22,14 +22,17 @@ export const feesApi = {
     );
   },
 
-  // â”€â”€ Fee structures â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Fee structures ────────────────────────────────────────────────────────
   listStructures: () =>
     api.get<FeeStructure[]>('/fees/structures'),
 
   createStructure: (body: CreateFeeStructureRequest) =>
     api.post<FeeStructure>('/fees/structures', body),
 
-  // â”€â”€ Student fees â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Student fees ─────────────────────────────────────────────────────────
+  materializeMonthlyFees: (period: string) =>
+    api.post<{ period: string; createdCount: number }>('/fees/student-fees/materialize', { period }),
+
   listStudentFees: (params?: {
     studentId?: number;
     period?: string;
@@ -62,7 +65,7 @@ export const feesApi = {
   createStudentFee: (body: CreateStudentFeeRequest) =>
     api.post<StudentFee>('/fees/student-fees', body),
 
-  // â”€â”€ Payments â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Payments ─────────────────────────────────────────────────────────────
   createPayment: (body: CreateFeePaymentRequest) =>
     api.post<FeePayment>('/fees/payments', body),
 
@@ -112,6 +115,7 @@ export const feesApi = {
   listPayments: (studentFeeId: number) =>
     api.get<FeePayment[]>(`/fees/student-fees/${studentFeeId}/payments`),
 };
+
 
 
 

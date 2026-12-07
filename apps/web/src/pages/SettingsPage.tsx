@@ -9,6 +9,7 @@ type SchoolSettings = {
     email: string | null;
     principalName: string | null;
     academicYear: string | null;
+    jazzCashNumber: string | null;
     setupCompleted: boolean;
     createdAt: string;
     updatedAt: string;
@@ -30,6 +31,7 @@ export function SettingsPage({
     const [email, setEmail] = useState('');
     const [principalName, setPrincipalName] = useState('');
     const [academicYear, setAcademicYear] = useState('');
+    const [jazzCashNumber, setJazzCashNumber] = useState('');
 
     useEffect(() => {
         void loadSettings();
@@ -56,6 +58,7 @@ export function SettingsPage({
         setEmail(data.email ?? '');
         setPrincipalName(data.principalName ?? '');
         setAcademicYear(data.academicYear ?? '');
+        setJazzCashNumber(data.jazzCashNumber ?? '');
 
         setLoading(false);
     }
@@ -78,6 +81,7 @@ export function SettingsPage({
             email,
             principalName,
             academicYear,
+            jazzCashNumber,
             setupCompleted: true,
         });
 
@@ -220,6 +224,22 @@ export function SettingsPage({
                         value={academicYear}
                         onChange={(event) => setAcademicYear(event.target.value)}
                         placeholder="e.g. 2026-27"
+                        style={{
+                            width: '100%',
+                            padding: '0.7rem',
+                            boxSizing: 'border-box',
+                        }}
+                    />
+                </label>
+
+                <label>
+                    <div style={{ marginBottom: '0.35rem' }}>
+                        JazzCash Number
+                    </div>
+                    <input
+                        value={jazzCashNumber}
+                        onChange={(event) => setJazzCashNumber(event.target.value)}
+                        placeholder="e.g. 03XX-XXXXXXX"
                         style={{
                             width: '100%',
                             padding: '0.7rem',

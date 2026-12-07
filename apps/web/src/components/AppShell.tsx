@@ -18,6 +18,7 @@ const ADMIN_NAV: NavItem[] = [
   { route: 'assignments', label: 'Assignments' },
   { route: 'attendance', label: 'Attendance' },
   { route: 'fees', label: 'Fees' },
+  { route: 'fee-vouchers', label: 'Fee Vouchers' },
   { route: 'salaries', label: 'Salaries' },
   { route: 'fee-settings', label: 'Fee Settings' },
   { route: 'settings', label: 'Settings' },
@@ -163,11 +164,10 @@ const styles: Record<string, React.CSSProperties> = {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const { route } = useRoute();
+  const nav: NavItem[] = user?.role === 'admin' ? ADMIN_NAV : TEACHER_NAV;
 
   const [schoolName, setSchoolName] = React.useState('TEST SCHOOL');
   const [mobileOpen, setMobileOpen] = React.useState(false);
-
-  const nav = user?.role === 'admin' ? ADMIN_NAV : TEACHER_NAV;
 
   React.useEffect(() => {
     let active = true;
@@ -379,3 +379,4 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+

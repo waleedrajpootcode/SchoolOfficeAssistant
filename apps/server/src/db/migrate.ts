@@ -28,6 +28,7 @@ import * as migration010 from './migrations/010_student_fee_assignments.js';
 import * as migration011 from './migrations/011_fee_fine_waivers.js';
 import * as migration012 from './migrations/012_family_payment_batches.js';
 import * as migration013 from './migrations/013_family_structure.js';
+import * as migration014 from './migrations/014_fee_voucher_settings.js';
 
 
 /** All migrations in execution order. Add new entries here as the project grows. */
@@ -44,7 +45,8 @@ const MIGRATIONS = [
   migration010,
   migration011,
   migration012,
-  migration013
+  migration013,
+  migration014
 ] as const;
 
 type Migration = {
@@ -91,6 +93,9 @@ export function runMigrations(): void {
     }
   }
 }
+
+
+
 
 
 
